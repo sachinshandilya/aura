@@ -161,30 +161,3 @@ src/
 ## 📄 License
 
 Private internal project - All rights reserved
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-**Development server won't start:**
-- Ensure Node.js version 22 or higher is installed
-- Clear node_modules and reinstall: `rm -rf node_modules && npm install`
-
-**Formatting lost on component deselection:**
-- Fixed in latest version with force-save mechanism
-- Content is automatically saved before deactivation
-
-**Drag and drop not working:**
-- Ensure browser supports HTML5 drag and drop
-- Check console for JavaScript errors
-
-**Preview mode not responsive:**
-- Verify CSS viewport meta tag is present
-- Check for conflicting CSS rules
-
-### Performance Tips
-- Use Chrome DevTools to monitor performance
-- Clear IndexedDB storage if experiencing slowness
-- Limit nesting depth to 3 levels maximum
-
-For technical issues, check the browser console for error messages and refer to the technical requirements document.
