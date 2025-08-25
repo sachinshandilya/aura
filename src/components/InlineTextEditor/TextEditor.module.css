@@ -1,0 +1,261 @@
+/* Text Editor Styles */
+.textEditor {
+  position: relative;
+  min-height: 24px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  outline: none;
+  cursor: text;
+  transition: all 200ms ease-out;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1.5;
+  color: inherit;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.textEditor:empty::before {
+  content: attr(aria-placeholder);
+  color: #94a3b8;
+  font-style: italic;
+  pointer-events: none;
+}
+
+/* Editing state */
+.textEditor.editing {
+  border-color: #3b82f6;
+  background-color: rgba(59, 130, 246, 0.02);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+/* Disabled state */
+.textEditor.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  background-color: #f8fafc;
+}
+
+.textEditor.disabled:empty::before {
+  color: #cbd5e1;
+}
+
+/* Focus styles */
+.textEditor:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+/* Selection styles */
+.textEditor::selection {
+  background-color: rgba(59, 130, 246, 0.2);
+}
+
+.textEditor *::selection {
+  background-color: rgba(59, 130, 246, 0.2);
+}
+
+/* Text formatting styles */
+.textEditor strong,
+.textEditor b {
+  font-weight: 700;
+}
+
+.textEditor em,
+.textEditor i {
+  font-style: italic;
+}
+
+.textEditor u {
+  text-decoration: underline;
+}
+
+.textEditor s,
+.textEditor strike {
+  text-decoration: line-through;
+}
+
+/* Link styles */
+.textEditor a {
+  color: #3b82f6;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.textEditor a:hover {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+/* List styles */
+.textEditor ul,
+.textEditor ol {
+  margin: 8px 0;
+  padding-left: 24px;
+}
+
+.textEditor ul {
+  list-style-type: disc;
+}
+
+.textEditor ol {
+  list-style-type: decimal;
+}
+
+.textEditor li {
+  margin: 4px 0;
+  line-height: 1.5;
+}
+
+.textEditor ul ul,
+.textEditor ol ol,
+.textEditor ul ol,
+.textEditor ol ul {
+  margin: 4px 0;
+}
+
+.textEditor ul ul {
+  list-style-type: circle;
+}
+
+.textEditor ul ul ul {
+  list-style-type: square;
+}
+
+/* Paragraph spacing */
+.textEditor p {
+  margin: 8px 0;
+}
+
+.textEditor p:first-child {
+  margin-top: 0;
+}
+
+.textEditor p:last-child {
+  margin-bottom: 0;
+}
+
+/* Block element alignment */
+.textEditor [style*="text-align: center"] {
+  text-align: center;
+}
+
+.textEditor [style*="text-align: right"] {
+  text-align: right;
+}
+
+.textEditor [style*="text-align: justify"] {
+  text-align: justify;
+}
+
+/* Custom formatting preservation */
+.textEditor [style*="color:"] {
+  /* Preserve custom colors */
+}
+
+.textEditor [style*="background-color:"] {
+  /* Preserve custom background colors */
+  padding: 2px 4px;
+  border-radius: 2px;
+}
+
+.textEditor [style*="font-size:"] {
+  /* Preserve custom font sizes */
+}
+
+.textEditor [style*="line-height:"] {
+  /* Preserve custom line heights */
+}
+
+/* Error states */
+.textEditor.error {
+  border-color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.02);
+}
+
+.textEditor.error:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.1);
+}
+
+/* Loading state */
+.textEditor.loading {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.textEditor.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #e5e7eb;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  transform: translateY(-50%);
+}
+
+@keyframes spin {
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .textEditor {
+    padding: 12px;
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+  
+  .textEditor ul,
+  .textEditor ol {
+    padding-left: 20px;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .textEditor {
+    border-width: 2px;
+  }
+  
+  .textEditor.editing {
+    border-color: #000;
+    box-shadow: none;
+  }
+  
+  .textEditor a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .textEditor {
+    transition: none;
+  }
+  
+  .textEditor.loading::after {
+    animation: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .textEditor {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+  }
+  
+  .textEditor:empty::before {
+    display: none;
+  }
+}

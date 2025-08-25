@@ -1,0 +1,226 @@
+/* Palette Item Container */
+.paletteItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  background-color: var(--color-background);
+  cursor: grab;
+  transition: all var(--transition-normal);
+  user-select: none;
+  position: relative;
+  margin-bottom: var(--spacing-sm);
+}
+
+.paletteItem:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.paletteItem:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary-light);
+}
+
+.paletteItem:active {
+  cursor: grabbing;
+  transform: translateY(0);
+}
+
+/* Drag Handle */
+.dragHandle {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  transition: color var(--transition-fast);
+}
+
+.paletteItem:hover .dragHandle {
+  color: var(--color-primary);
+}
+
+.paletteItem:active .dragHandle {
+  cursor: grabbing;
+}
+
+/* Preview Container */
+.previewContainer {
+  flex-shrink: 0;
+  width: 80px;
+  height: 60px;
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Item Information */
+.itemInfo {
+  flex: 1;
+  min-width: 0; /* Allow text truncation */
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.itemTitle {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: var(--line-height-tight);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemDescription {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  margin: 0;
+  line-height: var(--line-height-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* States */
+.paletteItem.dragging {
+  opacity: 0.7;
+  transform: rotate(2deg) scale(1.02);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-index-dropdown);
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.paletteItem.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.paletteItem.disabled .dragHandle {
+  opacity: 0.3;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .paletteItem {
+    padding: var(--spacing-sm);
+    gap: var(--spacing-xs);
+  }
+
+  .previewContainer {
+    width: 60px;
+    height: 45px;
+  }
+
+  .itemTitle {
+    font-size: var(--font-size-xs);
+  }
+
+  .itemDescription {
+    font-size: 10px;
+  }
+
+  .dragHandle {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* Compact layout for smaller containers */
+@container (max-width: 240px) {
+  .paletteItem {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--spacing-sm);
+  }
+
+  .previewContainer {
+    width: 100%;
+    height: 50px;
+  }
+
+  .dragHandle {
+    position: absolute;
+    top: var(--spacing-xs);
+    right: var(--spacing-xs);
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .paletteItem {
+    border-width: 2px;
+  }
+
+  .paletteItem:hover,
+  .paletteItem:focus {
+    border-width: 3px;
+  }
+
+  .dragHandle {
+    filter: contrast(2);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .paletteItem {
+    transition: none;
+  }
+
+  .paletteItem.dragging {
+    transform: none;
+  }
+
+  .dragHandle {
+    transition: none;
+  }
+}
+
+/* Dark mode support (if implemented) */
+@media (prefers-color-scheme: dark) {
+  .paletteItem:hover {
+    background-color: rgba(59, 130, 246, 0.1);
+  }
+}
+
+/* Focus indicators for keyboard navigation */
+.paletteItem:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-color: var(--color-primary);
+}
+
+/* Animation for drag feedback */
+@keyframes dragPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.paletteItem.dragging .previewContainer {
+  animation: dragPulse 0.3s ease-in-out;
+}

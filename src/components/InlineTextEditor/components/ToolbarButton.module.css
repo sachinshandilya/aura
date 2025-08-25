@@ -1,0 +1,235 @@
+/* Toolbar Button Styles */
+.toolbarButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+  transition: all 150ms ease-out;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  position: relative;
+}
+
+.toolbarButton:hover {
+  background-color: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #334155;
+}
+
+.toolbarButton:focus-visible {
+  background-color: #f1f5f9;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+  color: #334155;
+}
+
+.toolbarButton:active {
+  background-color: #e2e8f0;
+  transform: translateY(1px);
+}
+
+/* Active state (for toggle buttons) */
+.toolbarButton.active {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.toolbarButton.active:hover {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.toolbarButton.active:focus-visible {
+  background-color: #2563eb;
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+  color: #ffffff;
+}
+
+/* Disabled state */
+.toolbarButton.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  background-color: transparent;
+  border-color: transparent;
+  color: #94a3b8;
+}
+
+.toolbarButton.disabled:hover,
+.toolbarButton.disabled:focus-visible,
+.toolbarButton.disabled:active {
+  background-color: transparent;
+  border-color: transparent;
+  color: #94a3b8;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Button icon */
+.buttonIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  line-height: 1;
+}
+
+.buttonIcon svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.5;
+}
+
+/* Special styling for text format buttons */
+.buttonIcon strong,
+.buttonIcon em,
+.buttonIcon u,
+.buttonIcon s {
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* Loading state */
+.toolbarButton.loading {
+  cursor: wait;
+}
+
+.toolbarButton.loading .buttonIcon {
+  opacity: 0.5;
+}
+
+.toolbarButton.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #e5e7eb;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .toolbarButton {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+  }
+  
+  .buttonIcon {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .buttonIcon svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .buttonIcon strong,
+  .buttonIcon em,
+  .buttonIcon u,
+  .buttonIcon s {
+    font-size: 16px;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .toolbarButton {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  
+  .toolbarButton:hover {
+    background-color: transparent;
+    border-color: transparent;
+    color: #475569;
+  }
+  
+  .toolbarButton:active {
+    background-color: #e2e8f0;
+  }
+  
+  .toolbarButton.active:hover {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+    color: #ffffff;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .toolbarButton {
+    border-color: #000;
+    background-color: #fff;
+    color: #000;
+  }
+  
+  .toolbarButton:hover,
+  .toolbarButton:focus-visible {
+    background-color: #f0f0f0;
+    border-color: #000;
+    color: #000;
+  }
+  
+  .toolbarButton.active {
+    background-color: #000;
+    border-color: #000;
+    color: #fff;
+  }
+  
+  .toolbarButton.active:hover,
+  .toolbarButton.active:focus-visible {
+    background-color: #333;
+    border-color: #000;
+    color: #fff;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .toolbarButton {
+    transition: none;
+  }
+  
+  .toolbarButton:active {
+    transform: none;
+  }
+  
+  .toolbarButton.loading::after {
+    animation: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .toolbarButton {
+    display: none;
+  }
+}

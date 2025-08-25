@@ -1,0 +1,349 @@
+.mobileFrame {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.deviceBezel {
+  background-color: var(--device-frame-color);
+  border-radius: var(--device-frame-border-radius-mobile);
+  box-shadow: var(--device-frame-shadow);
+  padding: var(--device-bezel-width);
+  position: relative;
+  width: var(--viewport-mobile-width);
+  height: var(--viewport-mobile-height);
+  transition: all var(--preview-transition-duration) var(--preview-transition-easing);
+}
+
+/* Notch styling */
+.notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 30px;
+  background-color: var(--device-frame-color);
+  border-radius: 0 0 15px 15px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.speaker {
+  width: 40px;
+  height: 4px;
+  background-color: #2a2a2a;
+  border-radius: 2px;
+}
+
+.camera {
+  width: 8px;
+  height: 8px;
+  background-color: #1a1a1a;
+  border-radius: 50%;
+  border: 1px solid #3a3a3a;
+}
+
+/* Status bar */
+.statusBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, transparent 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 10;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
+
+.statusLeft {
+  display: flex;
+  align-items: center;
+}
+
+.time {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.statusRight {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.signal,
+.wifi,
+.battery {
+  width: 16px;
+  height: 10px;
+  background-color: currentColor;
+  border-radius: 2px;
+  position: relative;
+}
+
+.signal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, 
+    currentColor 0%, 
+    currentColor 60%, 
+    rgba(255, 255, 255, 0.3) 60%, 
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  border-radius: inherit;
+}
+
+.wifi::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 6px;
+  border: 2px solid currentColor;
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+}
+
+.battery {
+  width: 20px;
+  height: 10px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+
+.battery::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: -2px;
+  width: 2px;
+  height: 4px;
+  background-color: currentColor;
+  border-radius: 0 1px 1px 0;
+}
+
+.battery::before {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 14px;
+  height: 6px;
+  background: linear-gradient(to right, 
+    #4ade80 0%, 
+    #4ade80 70%, 
+    transparent 70%
+  );
+  border-radius: 1px;
+}
+
+/* Viewport */
+.viewport {
+  background-color: var(--color-background);
+  border-radius: calc(var(--device-frame-border-radius-mobile) - 8px);
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  position: relative;
+  margin-top: 44px;
+  margin-bottom: 34px;
+}
+
+/* Home indicator */
+.homeIndicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  z-index: 10;
+}
+
+/* Side buttons */
+.sideButtons {
+  position: absolute;
+  left: -4px;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.muteSwitch {
+  width: 4px;
+  height: 20px;
+  background-color: var(--device-frame-color);
+  border-radius: 2px;
+}
+
+.volumeButton {
+  width: 4px;
+  height: 40px;
+  background-color: var(--device-frame-color);
+  border-radius: 2px;
+}
+
+.volumeUp {
+  height: 30px;
+}
+
+.volumeDown {
+  height: 30px;
+}
+
+/* Power button */
+.powerButton {
+  position: absolute;
+  top: 150px;
+  right: -4px;
+  width: 4px;
+  height: 60px;
+  background-color: var(--device-frame-color);
+  border-radius: 2px;
+}
+
+/* Landscape orientation */
+.landscape .deviceBezel {
+  width: var(--viewport-mobile-height);
+  height: var(--viewport-mobile-width);
+  transform: rotate(90deg);
+}
+
+.landscape .notch {
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 150px;
+  border-radius: 0 15px 15px 0;
+  flex-direction: column;
+  padding: 20px 0;
+}
+
+.landscape .speaker {
+  width: 4px;
+  height: 40px;
+}
+
+.landscape .statusBar {
+  top: 0;
+  left: 44px;
+  right: 0;
+  width: auto;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+.landscape .viewport {
+  margin-top: 0;
+  margin-bottom: 0;
+  margin-left: 44px;
+  margin-right: 34px;
+}
+
+.landscape .homeIndicator {
+  bottom: auto;
+  left: auto;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  width: 4px;
+  height: 120px;
+}
+
+.landscape .sideButtons {
+  left: auto;
+  bottom: -4px;
+  top: auto;
+  right: 100px;
+  flex-direction: row;
+}
+
+.landscape .volumeButton,
+.landscape .muteSwitch {
+  width: 40px;
+  height: 4px;
+}
+
+.landscape .volumeUp,
+.landscape .volumeDown {
+  width: 30px;
+}
+
+.landscape .muteSwitch {
+  width: 20px;
+}
+
+.landscape .powerButton {
+  top: -4px;
+  right: auto;
+  left: 150px;
+  width: 60px;
+  height: 4px;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 600px) {
+  .deviceBezel {
+    transform: scale(0.8);
+  }
+  
+  .landscape .deviceBezel {
+    transform: rotate(90deg) scale(0.8);
+  }
+}
+
+@media (max-width: 480px) {
+  .deviceBezel {
+    transform: scale(0.6);
+  }
+  
+  .landscape .deviceBezel {
+    transform: rotate(90deg) scale(0.6);
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .deviceBezel {
+    border: 2px solid var(--color-text-primary);
+  }
+  
+  .notch {
+    border: 1px solid var(--color-text-primary);
+  }
+  
+  .camera {
+    background-color: var(--color-text-primary);
+    border-color: var(--color-background);
+  }
+  
+  .speaker {
+    background-color: var(--color-text-primary);
+  }
+  
+  .homeIndicator {
+    background-color: var(--color-text-primary);
+  }
+}

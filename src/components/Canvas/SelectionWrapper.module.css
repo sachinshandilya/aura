@@ -1,0 +1,281 @@
+/* Base wrapper styles */
+.selectionWrapper {
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin: var(--spacing-md) 0;
+}
+
+/* Nesting indentation */
+.selectionWrapper[data-nesting-level="1"] {
+  margin-left: var(--spacing-xl);
+}
+
+.selectionWrapper[data-nesting-level="2"] {
+  margin-left: calc(var(--spacing-xl) * 2);
+}
+
+.selectionWrapper[data-nesting-level="3"] {
+  margin-left: calc(var(--spacing-xl) * 3);
+}
+
+/* Component content container */
+.componentContent {
+  position: relative;
+  z-index: 1;
+}
+
+/* Selection indicator container */
+.selectionIndicator {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Selection border */
+.selectionBorder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--border-radius-md);
+  background-color: transparent;
+  animation: selectionPulse 1.5s ease-in-out infinite;
+}
+
+/* Selection handles */
+.selectionHandles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.handle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-primary);
+  border: 2px solid var(--color-background);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.handle[data-position="top-left"] {
+  top: 0;
+  left: 0;
+}
+
+.handle[data-position="top-right"] {
+  top: 0;
+  right: 0;
+  transform: translate(50%, -50%);
+}
+
+.handle[data-position="bottom-left"] {
+  bottom: 0;
+  left: 0;
+  transform: translate(-50%, 50%);
+}
+
+.handle[data-position="bottom-right"] {
+  bottom: 0;
+  right: 0;
+  transform: translate(50%, 50%);
+}
+
+/* Component label */
+.componentLabel {
+  position: absolute;
+  top: -24px;
+  left: 0;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: var(--spacing-xxs) var(--spacing-xs);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xxs);
+  z-index: 10;
+}
+
+/* Delete button */
+.deleteButton {
+  position: absolute;
+  top: -12px;
+  right: -12px; /* Adjust positioning to ensure it's clickable */
+  width: 24px;
+  height: 24px;
+  background-color: #6b7280; /* Grey background */
+  color: white;
+  border: 2px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+  z-index: 999; /* Very high z-index to ensure it's above everything */
+  pointer-events: auto; /* Ensure button is clickable */
+}
+
+.deleteButton:hover {
+  background-color: #4b5563; /* Darker grey on hover */
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.deleteButton:active {
+  transform: scale(0.95);
+}
+
+.componentType {
+  font-weight: var(--font-weight-semibold);
+}
+
+.componentId {
+  opacity: 0.8;
+  font-weight: var(--font-weight-normal);
+}
+
+/* Nesting indicators */
+.nestingIndicator {
+  position: absolute;
+  left: calc(-1 * var(--spacing-xl));
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  z-index: 0;
+}
+
+.nestingLine {
+  width: 2px;
+  background-color: var(--color-border);
+  margin-right: calc(var(--spacing-xl) - 2px);
+  opacity: 0.5;
+  position: relative;
+}
+
+.nestingLine::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: calc(var(--spacing-md));
+  height: 2px;
+  background-color: var(--color-border);
+  transform: translateY(-50%);
+}
+
+/* Hover states */
+.selectionWrapper:hover .componentContent {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.selectionWrapper:not(.selected):hover::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--border-radius-md);
+  opacity: 0.5;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Selected state */
+.selectionWrapper.selected {
+  z-index: 10;
+}
+
+.selectionWrapper.selected .componentContent {
+  position: relative;
+}
+
+/* Animation for selection pulse */
+@keyframes selectionPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Accessibility improvements */
+.selectionWrapper:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .selectionBorder {
+    border-width: 3px;
+  }
+  
+  .handle {
+    border-width: 3px;
+  }
+  
+  .componentLabel {
+    border: 1px solid var(--color-border);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .selectionWrapper,
+  .componentContent,
+  .selectionBorder {
+    transition: none;
+  }
+  
+  .selectionBorder {
+    animation: none;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .handle {
+    width: 12px;
+    height: 12px;
+  }
+  
+  .componentLabel {
+    font-size: var(--font-size-xxs);
+    padding: 2px var(--spacing-xxs);
+  }
+  
+  .selectionWrapper[data-nesting-level="1"] {
+    margin-left: var(--spacing-lg);
+  }
+  
+  .selectionWrapper[data-nesting-level="2"] {
+    margin-left: calc(var(--spacing-lg) * 2);
+  }
+  
+  .selectionWrapper[data-nesting-level="3"] {
+    margin-left: calc(var(--spacing-lg) * 3);
+  }
+}

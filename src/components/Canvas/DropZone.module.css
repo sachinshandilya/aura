@@ -1,0 +1,330 @@
+/* Base drop zone styles */
+.dropZone {
+  position: relative;
+  width: 100%;
+  min-height: 8px;
+  transition: all 0.2s ease;
+  margin: 0;
+  padding: 0;
+}
+
+/* Hidden state when not dragging */
+.dropZone.hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  height: 0;
+  min-height: 0;
+  margin: 0;
+}
+
+/* Root level drop zones */
+.dropZone.root {
+  margin: var(--spacing-sm) 0;
+}
+
+/* Nested drop zones */
+.dropZone.nested {
+  margin: var(--spacing-xs) 0;
+  margin-left: calc(var(--spacing-xl) * var(--nesting-level, 1));
+}
+
+/* First and last positions */
+.dropZone.first {
+  margin-top: 0;
+}
+
+.dropZone.last {
+  margin-bottom: 0;
+}
+
+/* Active state when hovering */
+.dropZone.active {
+  min-height: 40px;
+  margin: var(--spacing-md) 0;
+}
+
+.dropZone.active.first {
+  margin-top: var(--spacing-md);
+}
+
+.dropZone.active.last {
+  margin-bottom: var(--spacing-md);
+}
+
+/* Drop indicator container */
+.dropIndicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Insert line indicator */
+.insertLine {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 var(--spacing-md);
+  animation: dropZoneAppear 0.2s ease;
+}
+
+.insertDot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-success);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--color-background);
+}
+
+.insertText {
+  flex: 1;
+  text-align: center;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-success);
+  background-color: var(--color-background);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+  margin: 0 var(--spacing-sm);
+  border: 1px solid var(--color-success);
+  white-space: nowrap;
+}
+
+/* Visual feedback states */
+.dropZone:not(.active) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dropZone.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Hover state enhancement */
+.dropZone.active::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-success) 20%,
+    var(--color-success) 80%,
+    transparent
+  );
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+/* Animation for smooth appearance */
+@keyframes dropZoneAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .insertText {
+    font-size: var(--font-size-xs);
+    padding: var(--spacing-xxs) var(--spacing-xs);
+  }
+  
+  .dropZone.nested {
+    margin-left: calc(var(--spacing-lg) * var(--nesting-level, 1));
+  }
+}
+
+/* Focus indicator for accessibility */
+.dropZone.active:focus-within::before {
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+/* Nesting-specific styles */
+.dropZone.nestedContainer {
+  background-color: rgba(248, 250, 252, 0.3);
+  border: 1px dashed rgba(148, 163, 184, 0.3);
+  border-radius: 4px;
+  min-height: 24px;
+}
+
+.dropZone.empty {
+  min-height: 400px;
+  width: 100%;
+  background-color: rgba(241, 245, 249, 0.5);
+  border: 2px dashed #cbd5e1;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Depth-specific styles */
+.dropZone.depth0 {
+  --depth-color: #64748b;
+}
+
+.dropZone.depth1 {
+  --depth-color: #3b82f6;
+  margin-left: 16px;
+}
+
+.dropZone.depth2 {
+  --depth-color: #a855f7;
+  margin-left: 32px;
+}
+
+.dropZone.depth3 {
+  --depth-color: #ef4444;
+  margin-left: 48px;
+}
+
+/* Validation states */
+.dropZone.invalid {
+  border-color: #ef4444 !important;
+  background-color: rgba(239, 68, 68, 0.05) !important;
+}
+
+.dropZone.warning {
+  border-color: #f59e0b !important;
+  background-color: rgba(245, 158, 11, 0.05) !important;
+}
+
+/* Feedback components */
+.invalidFeedback,
+.warningFeedback,
+.emptyContainerIndicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  animation: feedbackSlideIn 200ms ease-out;
+}
+
+.invalidFeedback {
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid #ef4444;
+  color: #dc2626;
+}
+
+.warningFeedback {
+  background-color: rgba(245, 158, 11, 0.1);
+  border: 1px solid #f59e0b;
+  color: #d97706;
+}
+
+.emptyContainerIndicator {
+  background-color: rgba(59, 130, 246, 0.1);
+  border: 1px solid #3b82f6;
+  color: #2563eb;
+}
+
+.errorIcon,
+.warningIcon,
+.emptyIcon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.errorText,
+.warningText,
+.emptyText {
+  flex: 1;
+  text-align: center;
+}
+
+/* Enhanced insert line for depth indication */
+.insertLine {
+  border-left: 3px solid var(--depth-color, #22c55e);
+  padding-left: 12px;
+}
+
+.insertText {
+  border-color: var(--depth-color, #22c55e);
+  color: var(--depth-color, #22c55e);
+}
+
+.insertDot {
+  background-color: var(--depth-color, #22c55e);
+}
+
+/* Animation for feedback */
+@keyframes feedbackSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Depth indicators on hover */
+.dropZone::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: var(--depth-color, transparent);
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+  border-radius: 2px;
+}
+
+.dropZone.active::after {
+  opacity: 0.6;
+}
+
+/* Enhanced active state for nested containers */
+.dropZone.nestedContainer.active {
+  background-color: rgba(59, 130, 246, 0.05);
+  border-color: #3b82f6;
+  border-style: solid;
+}
+
+.dropZone.empty.active {
+  background-color: rgba(59, 130, 246, 0.08);
+  border-color: #3b82f6;
+  border-style: solid;
+  border-width: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .insertText {
+    border-width: 2px;
+  }
+  
+  .insertDot {
+    box-shadow: 0 0 0 3px var(--color-background);
+  }
+  
+  .invalidFeedback,
+  .warningFeedback,
+  .emptyContainerIndicator {
+    border-width: 2px;
+  }
+}

@@ -1,0 +1,210 @@
+.responsiveWrapper {
+  position: relative;
+  transition: all var(--preview-transition-duration) var(--preview-transition-easing);
+}
+
+/* Preview mode specific styles */
+.mode-desktop {
+  --current-font-scale: var(--font-scale-desktop);
+  --current-spacing-scale: var(--spacing-scale-desktop);
+}
+
+.mode-tablet {
+  --current-font-scale: var(--font-scale-tablet);
+  --current-spacing-scale: var(--spacing-scale-tablet);
+}
+
+.mode-mobile {
+  --current-font-scale: var(--font-scale-mobile);
+  --current-spacing-scale: var(--spacing-scale-mobile);
+}
+
+/* Component type specific responsive styles */
+.component-button {
+  min-height: var(--component-min-height, auto);
+  margin: var(--component-touch-spacing, 0);
+}
+
+.component-button .responsiveWrapper {
+  padding: calc(var(--responsive-padding-top, 8) * 1px) calc(var(--responsive-padding-right, 16) * 1px) 
+           calc(var(--responsive-padding-bottom, 8) * 1px) calc(var(--responsive-padding-left, 16) * 1px);
+  font-size: var(--responsive-font-size, var(--font-size-md));
+  border-radius: var(--responsive-border-radius, var(--border-radius-md));
+  min-width: var(--touch-target-size, auto);
+  min-height: var(--touch-target-size, auto);
+}
+
+.component-text,
+.component-textarea {
+  font-size: var(--responsive-font-size, var(--font-size-md));
+  line-height: var(--responsive-line-height, var(--line-height-normal));
+  max-width: var(--component-reading-width, none);
+}
+
+.component-text .responsiveWrapper,
+.component-textarea .responsiveWrapper {
+  margin: calc(var(--responsive-margin-top, 0) * 1px) calc(var(--responsive-margin-right, 0) * 1px) 
+          calc(var(--responsive-margin-bottom, 0) * 1px) calc(var(--responsive-margin-left, 0) * 1px);
+  padding: calc(var(--responsive-padding-top, 0) * 1px) calc(var(--responsive-padding-right, 0) * 1px) 
+           calc(var(--responsive-padding-bottom, 0) * 1px) calc(var(--responsive-padding-left, 0) * 1px);
+}
+
+.component-image {
+  max-width: var(--component-max-width, 100%);
+  height: auto;
+}
+
+.component-image .responsiveWrapper {
+  width: var(--responsive-width, auto);
+  height: var(--responsive-height, auto);
+  border-radius: var(--responsive-border-radius, 0);
+}
+
+.component-image img {
+  object-fit: var(--component-object-fit, contain);
+  width: 100%;
+  height: 100%;
+}
+
+/* Touch device optimizations */
+.mode-tablet .component-button,
+.mode-mobile .component-button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+  touch-action: manipulation;
+}
+
+.mode-tablet .component-button:hover,
+.mode-mobile .component-button:hover {
+  transform: scale(1.02);
+}
+
+.mode-tablet .component-button:active,
+.mode-mobile .component-button:active {
+  transform: scale(0.98);
+}
+
+/* Focus improvements for keyboard navigation */
+.mode-tablet .responsiveWrapper:focus-within,
+.mode-mobile .responsiveWrapper:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-sm);
+}
+
+/* Accessibility warning styles */
+.accessibilityWarning {
+  position: relative;
+}
+
+.accessibilityWarning::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  bottom: -2px;
+  left: -2px;
+  border: 2px dashed var(--color-warning);
+  border-radius: var(--border-radius-sm);
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.accessibilityIndicator {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 16px;
+  height: 16px;
+  background-color: var(--color-warning);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: white;
+  z-index: 1000;
+  cursor: help;
+}
+
+/* Responsive text scaling */
+.mode-tablet .component-text,
+.mode-tablet .component-textarea {
+  font-size: calc(var(--font-size-md) * var(--font-scale-tablet));
+  line-height: var(--line-height-relaxed);
+}
+
+.mode-mobile .component-text,
+.mode-mobile .component-textarea {
+  font-size: calc(var(--font-size-md) * var(--font-scale-mobile));
+  line-height: var(--line-height-relaxed);
+}
+
+/* Responsive spacing adjustments */
+.mode-tablet .responsiveWrapper {
+  --spacing-multiplier: var(--spacing-scale-tablet);
+}
+
+.mode-mobile .responsiveWrapper {
+  --spacing-multiplier: var(--spacing-scale-mobile);
+}
+
+/* Image responsive behavior */
+.mode-mobile .component-image {
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+}
+
+.mode-mobile .component-image img {
+  object-fit: cover;
+}
+
+.mode-tablet .component-image img {
+  object-fit: contain;
+}
+
+/* Interactive element spacing for touch */
+.mode-tablet .responsiveWrapper + .responsiveWrapper,
+.mode-mobile .responsiveWrapper + .responsiveWrapper {
+  margin-top: var(--touch-spacing);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .accessibilityWarning::after {
+    border-color: var(--color-error);
+    border-width: 3px;
+  }
+  
+  .accessibilityIndicator {
+    background-color: var(--color-error);
+    border: 1px solid var(--color-background);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .responsiveWrapper {
+    transition: none;
+  }
+  
+  .mode-tablet .component-button:hover,
+  .mode-mobile .component-button:hover,
+  .mode-tablet .component-button:active,
+  .mode-mobile .component-button:active {
+    transform: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .responsiveWrapper {
+    --current-font-scale: 1;
+    --current-spacing-scale: 1;
+  }
+  
+  .accessibilityWarning::after,
+  .accessibilityIndicator {
+    display: none;
+  }
+}

@@ -1,0 +1,174 @@
+.tabletFrame {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.deviceBezel {
+  background-color: var(--device-frame-color);
+  border-radius: var(--device-frame-border-radius-tablet);
+  box-shadow: var(--device-frame-shadow);
+  padding: var(--device-bezel-width);
+  position: relative;
+  width: var(--viewport-tablet-width);
+  height: var(--viewport-tablet-height);
+  transition: all var(--preview-transition-duration) var(--preview-transition-easing);
+}
+
+.viewport {
+  background-color: var(--color-background);
+  border-radius: calc(var(--device-frame-border-radius-tablet) - 4px);
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  position: relative;
+}
+
+/* Camera */
+.camera {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  background-color: #1a1a1a;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+/* Home indicator */
+.homeIndicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  z-index: 10;
+}
+
+/* Volume buttons */
+.volumeButtons {
+  position: absolute;
+  right: -4px;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.volumeButton {
+  width: 4px;
+  height: 40px;
+  background-color: var(--device-frame-color);
+  border-radius: 2px;
+}
+
+.volumeUp {
+  height: 30px;
+}
+
+.volumeDown {
+  height: 30px;
+}
+
+/* Power button */
+.powerButton {
+  position: absolute;
+  top: 120px;
+  left: -4px;
+  width: 4px;
+  height: 50px;
+  background-color: var(--device-frame-color);
+  border-radius: 2px;
+}
+
+/* Landscape orientation */
+.landscape .deviceBezel {
+  width: var(--viewport-tablet-height);
+  height: var(--viewport-tablet-width);
+  transform: rotate(90deg);
+}
+
+.landscape .camera {
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+}
+
+.landscape .homeIndicator {
+  bottom: 50%;
+  left: auto;
+  right: 8px;
+  transform: translateY(50%) rotate(90deg);
+  width: 4px;
+  height: 120px;
+}
+
+.landscape .volumeButtons {
+  right: auto;
+  left: 100px;
+  top: -4px;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.landscape .volumeButton {
+  width: 40px;
+  height: 4px;
+}
+
+.landscape .volumeUp,
+.landscape .volumeDown {
+  width: 30px;
+  height: 4px;
+}
+
+.landscape .powerButton {
+  top: -4px;
+  left: auto;
+  right: 120px;
+  width: 50px;
+  height: 4px;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 900px) {
+  .deviceBezel {
+    transform: scale(0.8);
+  }
+  
+  .landscape .deviceBezel {
+    transform: rotate(90deg) scale(0.8);
+  }
+}
+
+@media (max-width: 700px) {
+  .deviceBezel {
+    transform: scale(0.6);
+  }
+  
+  .landscape .deviceBezel {
+    transform: rotate(90deg) scale(0.6);
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .deviceBezel {
+    border: 2px solid var(--color-text-primary);
+  }
+  
+  .camera {
+    background-color: var(--color-text-primary);
+    border: 1px solid var(--color-background);
+  }
+  
+  .homeIndicator {
+    background-color: var(--color-text-primary);
+  }
+}

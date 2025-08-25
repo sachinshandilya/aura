@@ -1,0 +1,173 @@
+.canvasButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  outline: none;
+  position: relative;
+  white-space: nowrap;
+  user-select: none;
+  vertical-align: middle;
+  max-width: none; /* Allow custom width settings */
+}
+
+.canvasButton:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.canvasButton:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.canvasButton.selected {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* URL indicator */
+.urlIndicator {
+  font-size: 0.8em;
+  opacity: 0.8;
+  margin-left: var(--spacing-xxs);
+}
+
+.canvasButton.noUrl .urlIndicator {
+  display: none;
+}
+
+/* Button inner wrapper */
+.buttonInner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: inherit;
+  padding: 0;
+  outline: none;
+}
+
+/* Content styling */
+.buttonContent {
+  display: inline-block;
+}
+
+.buttonContent:empty::before {
+  content: 'Button';
+  opacity: 0.7;
+  font-style: italic;
+}
+
+/* Focus states */
+.canvasButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* State indicators */
+.canvasButton.hasUrl::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-success);
+  border-radius: 50%;
+  border: 1px solid var(--color-background);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.canvasButton.noUrl {
+  opacity: 0.8;
+}
+
+.canvasButton.noUrl::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-warning);
+  border-radius: 50%;
+  border: 1px solid var(--color-background);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover states for URL status */
+.canvasButton.hasUrl:hover::after {
+  background-color: var(--color-success);
+  transform: scale(1.2);
+}
+
+.canvasButton.noUrl:hover::after {
+  background-color: var(--color-warning);
+  transform: scale(1.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .canvasButton {
+    font-size: 14px !important;
+    padding: 10px 16px !important;
+    min-width: 80px;
+  }
+  
+  .urlIndicator {
+    font-size: 0.75em;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .canvasButton {
+    border: 2px solid currentColor;
+  }
+  
+  .canvasButton.selected {
+    outline-width: 3px;
+  }
+}
+
+/* Accessibility improvements */
+.canvasButton[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Tooltip for URL display */
+.canvasButton[data-url]:hover::before {
+  content: attr(data-url);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--color-text);
+  color: var(--color-background);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+  z-index: 1000;
+  margin-bottom: var(--spacing-xs);
+  opacity: 0.9;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

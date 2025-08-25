@@ -1,0 +1,349 @@
+.insertionIndicator {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  transform: translateZ(0);
+  will-change: transform, opacity;
+}
+
+/* Orientation styles */
+.insertionIndicator.horizontal {
+  flex-direction: row;
+  min-width: 200px;
+  height: 4px;
+}
+
+.insertionIndicator.vertical {
+  flex-direction: column;
+  width: 4px;
+  min-height: 100px;
+}
+
+/* Validation states */
+.insertionIndicator.valid {
+  --indicator-color: #10b981; /* Green for valid drops */
+  --indicator-bg: rgba(16, 185, 129, 0.1);
+}
+
+.insertionIndicator.invalid {
+  --indicator-color: #ef4444; /* Red for invalid drops */
+  --indicator-bg: rgba(239, 68, 68, 0.1);
+}
+
+/* Main insertion line */
+.insertionLine {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--indicator-color) 10%,
+    var(--indicator-color) 90%,
+    transparent 100%
+  );
+  border-radius: 2px;
+  animation: insertionGlow 1.5s ease-in-out infinite;
+}
+
+.insertionLine[data-orientation="vertical"] {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--indicator-color) 10%,
+    var(--indicator-color) 90%,
+    transparent 100%
+  );
+}
+
+/* Insertion dots */
+.insertionDot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: var(--indicator-color);
+  border: 2px solid var(--color-background);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  animation: dotPulse 1s ease-in-out infinite;
+}
+
+.horizontal .insertionDot[data-position="start"] {
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.horizontal .insertionDot[data-position="end"] {
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.vertical .insertionDot[data-position="start"] {
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.vertical .insertionDot[data-position="end"] {
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Insertion text */
+.insertionText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--indicator-color);
+  color: var(--color-white);
+  padding: var(--spacing-xxs) var(--spacing-xs);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+
+/* Nesting indicators */
+.nestingIndicators {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+}
+
+.nestingLine {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 20px;
+  background-color: var(--indicator-color);
+  opacity: 0.4;
+  transform: translateY(-50%);
+}
+
+.nestingLine::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 20px;
+  height: 2px;
+  background-color: var(--indicator-color);
+  opacity: 0.4;
+  transform: translateY(-50%);
+}
+
+/* Validation indicator */
+.validationIndicator {
+  position: absolute;
+  top: -20px;
+  right: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--indicator-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--color-white);
+  font-weight: bold;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  animation: validationBounce 0.3s ease;
+}
+
+.validIcon,
+.invalidIcon {
+  line-height: 1;
+}
+
+/* Animation for valid drops */
+.insertionLine.validDrop {
+  animation: validPulse 1s ease-in-out infinite;
+}
+
+/* Animation for invalid drops */
+.insertionLine.invalidDrop {
+  animation: invalidShake 0.5s ease-in-out;
+}
+
+/* Keyframe animations */
+@keyframes insertionGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(var(--indicator-color), 0);
+  }
+  50% {
+    box-shadow: 0 0 8px rgba(var(--indicator-color), 0.4);
+  }
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes validPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes invalidShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes validationBounce {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .insertionIndicator.horizontal {
+    min-width: 150px;
+    height: 3px;
+  }
+  
+  .insertionIndicator.vertical {
+    width: 3px;
+    min-height: 80px;
+  }
+  
+  .insertionDot {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .insertionText {
+    font-size: 10px;
+    padding: 2px 4px;
+  }
+  
+  .validationIndicator {
+    width: 14px;
+    height: 14px;
+    font-size: 8px;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .insertionLine {
+    border: 2px solid var(--indicator-color);
+    background: var(--indicator-color);
+  }
+  
+  .insertionDot {
+    border-width: 3px;
+  }
+  
+  .validationIndicator {
+    border: 2px solid var(--color-background);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .insertionLine,
+  .insertionDot,
+  .validationIndicator {
+    animation: none;
+  }
+  
+  .insertionLine.validDrop,
+  .insertionLine.invalidDrop {
+    animation: none;
+  }
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  .insertionText {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+  
+  .insertionDot {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+  
+  .validationIndicator {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Different nesting level indicators */
+.insertionIndicator[data-nesting-level="1"] .nestingLine {
+  opacity: 0.3;
+}
+
+.insertionIndicator[data-nesting-level="2"] .nestingLine {
+  opacity: 0.2;
+}
+
+.insertionIndicator[data-nesting-level="3"] .nestingLine {
+  opacity: 0.1;
+}
+
+/* Focus states for accessibility */
+.insertionIndicator:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Loading state */
+.insertionIndicator.loading .insertionLine {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--indicator-color) 25%,
+    transparent 50%,
+    var(--indicator-color) 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: loadingShimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes loadingShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}

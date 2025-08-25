@@ -1,0 +1,293 @@
+.previewContainer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.previewArea {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-lg);
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Viewport content wrapper */
+.viewportContent {
+  background-color: var(--color-background);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transition: all var(--preview-transition-duration) var(--preview-transition-easing);
+  transform-origin: center center;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.plainViewport {
+  background-color: var(--color-background);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transition: all var(--preview-transition-duration) var(--preview-transition-easing);
+  transform-origin: center center;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Device frame styles */
+.deviceFrame {
+  transition: all var(--preview-transition-duration) var(--preview-transition-easing);
+  transform-origin: center center;
+}
+
+/* Preview mode specific styles */
+.mode-desktop .viewportContent,
+.mode-desktop .plainViewport {
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.mode-tablet .viewportContent,
+.mode-tablet .plainViewport {
+  border-radius: var(--border-radius-xl);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.mode-mobile .viewportContent,
+.mode-mobile .plainViewport {
+  border-radius: var(--device-frame-border-radius-mobile);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Frame visibility */
+.withFrame .deviceFrame {
+  filter: none;
+}
+
+.withoutFrame .deviceFrame {
+  filter: none;
+}
+
+/* Landscape orientation adjustments */
+.landscape .previewArea {
+  align-items: center;
+  justify-content: center;
+}
+
+/* Preview active state */
+.previewActive {
+  background-color: #1a1a1a;
+}
+
+.previewActive .previewArea {
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+}
+
+/* Mode indicator */
+.modeIndicator {
+  position: absolute;
+  top: var(--spacing-md);
+  left: var(--spacing-md);
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  opacity: 0.9;
+  transition: opacity var(--transition-fast);
+}
+
+.modeIndicator:hover {
+  opacity: 1;
+}
+
+.modeName {
+  color: var(--color-primary-light);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dimensions {
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+}
+
+.zoomLevel {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: var(--font-size-xs);
+}
+
+/* Responsive container adjustments */
+@media (max-width: 1400px) {
+  .previewArea {
+    padding: var(--spacing-md);
+  }
+}
+
+@media (max-width: 1200px) {
+  .previewArea {
+    padding: var(--spacing-sm);
+  }
+  
+  .modeIndicator {
+    top: var(--spacing-sm);
+    left: var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    padding: calc(var(--spacing-xs) / 2) var(--spacing-xs);
+  }
+}
+
+@media (max-width: 900px) {
+  .previewArea {
+    padding: var(--spacing-xs);
+    overflow: auto;
+  }
+  
+  .modeIndicator {
+    position: static;
+    margin-bottom: var(--spacing-sm);
+    align-self: flex-start;
+  }
+  
+  .previewContainer {
+    flex-direction: column;
+  }
+  
+  /* Scale down viewports to fit better on mobile */
+  .viewportContent,
+  .plainViewport {
+    max-width: calc(100vw - 2 * var(--spacing-md));
+    max-height: calc(100vh - 180px); /* Leave space for controls */
+  }
+}
+
+@media (max-width: 600px) {
+  .previewArea {
+    padding: var(--spacing-xs);
+    align-items: flex-start;
+    justify-content: flex-start;
+    overflow: auto;
+  }
+  
+  .viewportContent,
+  .plainViewport {
+    max-width: calc(100vw - 2 * var(--spacing-sm));
+    max-height: calc(100vh - 120px);
+    margin-top: var(--spacing-sm);
+  }
+  
+  /* Make mobile preview more compact - but preserve zoom transforms */
+  .mode-mobile .viewportContent:not([style*="transform"]),
+  .mode-mobile .plainViewport:not([style*="transform"]) {
+    transform: scale(0.8);
+    transform-origin: top left;
+  }
+  
+  .mode-tablet .viewportContent:not([style*="transform"]),
+  .mode-tablet .plainViewport:not([style*="transform"]) {
+    transform: scale(0.6);
+    transform-origin: top left;
+  }
+  
+  .mode-desktop .viewportContent:not([style*="transform"]),
+  .mode-desktop .plainViewport:not([style*="transform"]) {
+    transform: scale(0.4);
+    transform-origin: top left;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .viewportContent,
+  .plainViewport {
+    border: 2px solid var(--color-text-primary);
+  }
+  
+  .modeIndicator {
+    background-color: var(--color-text-primary);
+    color: var(--color-background);
+    border: 1px solid var(--color-background);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .viewportContent,
+  .plainViewport,
+  .deviceFrame {
+    transition: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .modeIndicator {
+    display: none;
+  }
+  
+  .previewContainer {
+    background-color: white;
+  }
+  
+  .previewArea {
+    background: none;
+    padding: 0;
+  }
+  
+  .viewportContent,
+  .plainViewport {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}
+
+/* Focus management for accessibility */
+.previewContainer:focus-within .modeIndicator {
+  opacity: 1;
+}
+
+/* Animation for mode transitions */
+@keyframes modeTransition {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.viewportContent,
+.plainViewport,
+.deviceFrame {
+  animation: modeTransition var(--preview-transition-duration) var(--preview-transition-easing);
+}
+
+/* Zoom level specific optimizations */
+.previewContainer[data-zoom="25"] .previewArea,
+.previewContainer[data-zoom="50"] .previewArea {
+  padding: var(--spacing-xxl);
+}
+
+.previewContainer[data-zoom="150"] .previewArea,
+.previewContainer[data-zoom="200"] .previewArea {
+  padding: var(--spacing-xs);
+}

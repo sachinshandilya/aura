@@ -1,0 +1,154 @@
+/* Container Wrapper Styles */
+.containerWrapper {
+  position: relative;
+  border: 1px dashed transparent;
+  border-radius: 4px;
+  transition: all 200ms ease-out;
+  box-sizing: border-box;
+}
+
+/* States */
+.containerWrapper.selected {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.containerWrapper.hasChildren {
+  border-color: #e2e8f0;
+  background-color: rgba(248, 250, 252, 0.5);
+}
+
+.containerWrapper.canAcceptChildren:hover {
+  border-color: #94a3b8;
+  background-color: rgba(241, 245, 249, 0.7);
+}
+
+.containerWrapper.validDropZone {
+  border-color: #3b82f6 !important;
+  border-style: solid !important;
+  border-width: 2px !important;
+  background-color: rgba(59, 130, 246, 0.05) !important;
+}
+
+/* Nesting level styles */
+.containerWrapper.nestingLevel0 {
+  --nesting-indent: 0px;
+}
+
+.containerWrapper.nestingLevel1 {
+  --nesting-indent: 24px;
+  margin-left: var(--nesting-indent);
+}
+
+.containerWrapper.nestingLevel2 {
+  --nesting-indent: 48px;
+  margin-left: var(--nesting-indent);
+}
+
+/* Component content */
+.componentContent {
+  position: relative;
+  z-index: 2;
+}
+
+/* Children container */
+.childrenContainer {
+  position: relative;
+  margin-top: 8px;
+  min-height: 40px;
+  border-radius: 4px;
+}
+
+.containerWrapper.hasChildren .childrenContainer {
+  border: 1px solid #e2e8f0;
+  background-color: rgba(255, 255, 255, 0.5);
+  padding: 8px;
+}
+
+/* Empty container state */
+.childrenContainer:empty::before {
+  content: 'Drop components here';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  color: #94a3b8;
+  font-size: 14px;
+  font-style: italic;
+  border: 2px dashed #e2e8f0;
+  border-radius: 4px;
+  background-color: rgba(248, 250, 252, 0.5);
+}
+
+/* Visual depth indicators */
+.containerWrapper::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: transparent;
+  transition: background-color 200ms ease-out;
+}
+
+.containerWrapper.nestingLevel1::before {
+  background-color: rgba(59, 130, 246, 0.3);
+}
+
+.containerWrapper.nestingLevel2::before {
+  background-color: rgba(168, 85, 247, 0.3);
+}
+
+/* Hover effects for drag operations */
+.containerWrapper[data-drag-over="true"] {
+  border-color: #3b82f6;
+  border-style: solid;
+  background-color: rgba(59, 130, 246, 0.05);
+}
+
+.containerWrapper[data-drag-over="true"] .childrenContainer {
+  border-color: #3b82f6;
+  background-color: rgba(59, 130, 246, 0.02);
+}
+
+/* Focus styles for accessibility */
+.containerWrapper:focus-within {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Animation for nesting changes */
+@keyframes nestingChange {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.containerWrapper[data-nesting-changed="true"] {
+  animation: nestingChange 300ms ease-out;
+}
+
+/* Invalid drop state */
+.containerWrapper[data-invalid-drop="true"] {
+  border-color: #ef4444 !important;
+  border-style: solid !important;
+  background-color: rgba(239, 68, 68, 0.05) !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .containerWrapper.nestingLevel1 {
+    --nesting-indent: 16px;
+  }
+  
+  .containerWrapper.nestingLevel2 {
+    --nesting-indent: 32px;
+  }
+}

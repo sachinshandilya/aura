@@ -1,0 +1,56 @@
+.canvas {
+  flex: 1;
+  background-color: var(--color-surface);
+  position: relative;
+  overflow: auto;
+  padding: var(--canvas-padding, 24px);
+  min-height: 600px;
+}
+
+.canvasContent {
+  min-height: 100%;
+  background-color: var(--color-background);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-xxl, 32px);
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+/* Components container for flow layout */
+.componentsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  min-height: 400px;
+  position: relative;
+}
+
+/* Empty state styles moved to EmptyCanvas component */
+
+/* Drop zone styles for when dragging */
+.canvas.dragOver .canvasContent {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+  border-style: solid;
+}
+
+.canvas.dragOver .placeholder {
+  color: var(--color-primary);
+}
+
+.canvas.dragOver .description {
+  color: var(--color-primary);
+}
+
+/* Breadcrumb container */
+.breadcrumbContainer {
+  margin-bottom: 16px;
+  padding: 0 8px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-surface);
+  border-radius: 8px;
+}

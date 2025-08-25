@@ -1,0 +1,218 @@
+/* Hierarchy Breadcrumb Container */
+.hierarchyBreadcrumb {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* Header */
+.breadcrumbHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.headerIcon {
+  color: #94a3b8;
+}
+
+.headerText {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Navigation */
+.breadcrumbNav {
+  width: 100%;
+}
+
+.breadcrumbList {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumbItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Breadcrumb Links */
+.breadcrumbLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  color: #64748b;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 200ms ease-out;
+  cursor: pointer;
+}
+
+.breadcrumbLink:hover {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.breadcrumbLink.selected {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+  color: white;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.breadcrumbLink.selected:hover {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+/* Breadcrumb Elements */
+.breadcrumbIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.8;
+}
+
+.breadcrumbName {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.breadcrumbLevel {
+  padding: 2px 4px;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.breadcrumbLink.selected .breadcrumbLevel {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Separator */
+.breadcrumbSeparator {
+  display: flex;
+  align-items: center;
+  color: #cbd5e1;
+  margin: 0 2px;
+}
+
+/* Navigation Hints */
+.navigationHints {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0 0;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #94a3b8;
+}
+
+.hint kbd {
+  padding: 1px 4px;
+  background-color: #e2e8f0;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+  font-size: 10px;
+  font-family: monospace;
+  color: #64748b;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hierarchyBreadcrumb {
+    padding: 8px 12px;
+  }
+  
+  .breadcrumbName {
+    max-width: 80px;
+  }
+  
+  .navigationHints {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .hint {
+    font-size: 10px;
+  }
+}
+
+/* Focus styles for accessibility */
+.breadcrumbLink:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Animation for breadcrumb changes */
+@keyframes breadcrumbSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.breadcrumbItem {
+  animation: breadcrumbSlideIn 200ms ease-out;
+}
+
+/* Truncation for long hierarchies */
+.breadcrumbList {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.breadcrumbList::-webkit-scrollbar {
+  height: 4px;
+}
+
+.breadcrumbList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.breadcrumbList::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 2px;
+}
+
+.breadcrumbList::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}

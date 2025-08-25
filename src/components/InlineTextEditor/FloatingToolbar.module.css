@@ -1,0 +1,146 @@
+/* Floating Toolbar Styles */
+.floatingToolbar {
+  position: fixed;
+  z-index: 10000;
+  animation: toolbarSlideIn 200ms ease-out;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
+}
+
+.toolbarContainer {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(8px);
+  max-width: 90vw;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.toolbarContainer::-webkit-scrollbar {
+  display: none;
+}
+
+.buttonGroup {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.separator {
+  width: 1px;
+  height: 24px;
+  background-color: #e2e8f0;
+  margin: 0 6px;
+  flex-shrink: 0;
+}
+
+/* Toolbar arrow pointing to selection */
+.toolbarArrow {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid #ffffff;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.toolbarArrow::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: -8px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid #e2e8f0;
+}
+
+/* Animations */
+@keyframes toolbarSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toolbarSlideOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .toolbarContainer {
+    padding: 8px;
+    gap: 4px;
+    max-width: calc(100vw - 20px);
+  }
+  
+  .buttonGroup {
+    gap: 4px;
+  }
+  
+  .separator {
+    margin: 0 8px;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .toolbarContainer {
+    border-width: 2px;
+    border-color: #000;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+  
+  .separator {
+    background-color: #000;
+  }
+  
+  .toolbarArrow {
+    border-top-color: #fff;
+  }
+  
+  .toolbarArrow::before {
+    border-top-color: #000;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .floatingToolbar {
+    animation: none;
+  }
+  
+  .toolbarContainer {
+    backdrop-filter: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .floatingToolbar {
+    display: none;
+  }
+}

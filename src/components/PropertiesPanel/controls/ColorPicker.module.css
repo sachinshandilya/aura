@@ -1,0 +1,271 @@
+.colorPicker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.label {
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xxs);
+}
+
+.inputContainer {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-background);
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.inputContainer:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.colorPreview {
+  width: 32px;
+  height: 100%;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.colorPreview:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.colorPreview:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.colorPreview::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(45deg, #ccc 25%, transparent 25%),
+    linear-gradient(-45deg, #ccc 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #ccc 75%),
+    linear-gradient(-45deg, transparent 75%, #ccc 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0px;
+  z-index: -1;
+}
+
+.hexInput {
+  flex: 1;
+  height: 100%;
+  border: none;
+  outline: none;
+  padding: 0 var(--spacing-sm);
+  font-size: 14px;
+  font-family: var(--font-family-mono);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.hexInput:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.dropdownButton {
+  width: 32px;
+  height: 100%;
+  border: none;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.dropdownButton:hover:not(:disabled) {
+  background: var(--color-surface-secondary);
+  color: var(--color-text);
+}
+
+.dropdownButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.colorPicker.open .dropdownButton svg {
+  transform: rotate(180deg);
+}
+
+.palette {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  padding: var(--spacing-sm);
+  margin-top: 2px;
+  animation: paletteSlideIn 0.2s ease;
+}
+
+.presetColors {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-sm);
+}
+
+.presetColor {
+  width: 32px;
+  height: 32px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.presetColor::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background-image: 
+    linear-gradient(45deg, #ddd 25%, transparent 25%),
+    linear-gradient(-45deg, #ddd 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #ddd 75%),
+    linear-gradient(-45deg, transparent 75%, #ddd 75%);
+  background-size: 6px 6px;
+  background-position: 0 0, 0 3px, 3px -3px, -3px 0px;
+  border-radius: 4px;
+  z-index: -1;
+}
+
+.presetColor:hover {
+  transform: scale(1.1);
+  border-color: var(--color-primary);
+}
+
+.presetColor.selected {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.nativePickerContainer {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--spacing-sm);
+}
+
+.nativePickerLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.nativePicker {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background: none;
+}
+
+.nativePicker::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.nativePicker::-webkit-color-swatch {
+  border: none;
+  border-radius: 4px;
+}
+
+.nativePicker::-moz-color-swatch {
+  border: none;
+  border-radius: 4px;
+}
+
+/* Disabled state */
+.colorPicker.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .inputContainer {
+    border-width: 2px;
+  }
+  
+  .presetColor {
+    border-width: 3px;
+  }
+  
+  .palette {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .palette {
+    animation: none;
+  }
+  
+  .presetColor,
+  .colorPreview,
+  .dropdownButton {
+    transition: none;
+  }
+}
+
+/* Animations */
+@keyframes paletteSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .palette {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    width: 280px;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+  
+  .presetColors {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

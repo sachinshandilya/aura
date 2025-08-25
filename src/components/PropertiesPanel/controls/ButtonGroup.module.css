@@ -1,0 +1,251 @@
+.buttonGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.label {
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xxs);
+}
+
+.optionsContainer {
+  display: flex;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-background);
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.optionsContainer:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+/* Orientation styles */
+.buttonGroup.horizontal .optionsContainer {
+  flex-direction: row;
+}
+
+.buttonGroup.vertical .optionsContainer {
+  flex-direction: column;
+}
+
+.option {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+  position: relative;
+}
+
+/* Size variants */
+.buttonGroup.small .option {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 12px;
+  min-height: 28px;
+}
+
+.buttonGroup.medium .option {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: 14px;
+  min-height: 36px;
+}
+
+.buttonGroup.large .option {
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: 16px;
+  min-height: 44px;
+}
+
+/* Border between options */
+.buttonGroup.horizontal .option:not(:last-child) {
+  border-right: 1px solid var(--color-border);
+}
+
+.buttonGroup.vertical .option:not(:last-child) {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Hover states */
+.option:hover:not(:disabled):not(.selected) {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Selected state */
+.option.selected {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-weight: var(--font-weight-medium);
+}
+
+.option.selected .icon {
+  color: var(--color-white);
+}
+
+/* Focus states */
+.option:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.option.selected:focus-visible {
+  outline-color: var(--color-white);
+}
+
+/* Disabled states */
+.buttonGroup.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.option:disabled {
+  cursor: not-allowed;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface);
+}
+
+.option.selected:disabled {
+  background-color: var(--color-text-muted);
+  color: var(--color-surface);
+}
+
+/* Icon styles */
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: currentColor;
+}
+
+.icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.optionLabel {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Active/pressed state */
+.option:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .optionsContainer {
+    border-width: 2px;
+  }
+  
+  .option.selected {
+    border: 2px solid var(--color-white);
+  }
+  
+  .option:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .option,
+  .optionsContainer {
+    transition: none;
+  }
+  
+  .option:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  .option.selected {
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .buttonGroup.small .option {
+    min-height: 32px;
+    padding: var(--spacing-xs);
+  }
+  
+  .buttonGroup.medium .option {
+    min-height: 40px;
+    padding: var(--spacing-sm);
+  }
+  
+  .buttonGroup.large .option {
+    min-height: 48px;
+    padding: var(--spacing-md);
+  }
+  
+  .icon {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .optionLabel {
+    font-size: 12px;
+  }
+}
+
+/* Animation for selection changes */
+.option.selected {
+  animation: selectOption 0.2s ease;
+}
+
+@keyframes selectOption {
+  0% {
+    background-color: var(--color-surface);
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    background-color: var(--color-primary);
+    transform: scale(1);
+  }
+}
+
+/* Accessibility improvements */
+.buttonGroup[aria-disabled="true"] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.option[aria-checked="true"] {
+  position: relative;
+}
+
+.option[aria-checked="true"]::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background-color: currentColor;
+  border-radius: 50%;
+}

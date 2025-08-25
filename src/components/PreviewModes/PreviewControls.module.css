@@ -1,0 +1,407 @@
+.previewControls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  position: relative;
+  z-index: 1000;
+}
+
+.previewActive {
+  background-color: rgba(0, 0, 0, 0.9);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.controlGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.controlGroup:not(:last-child) {
+  border-right: 1px solid var(--color-border);
+  padding-right: var(--spacing-md);
+}
+
+.previewActive .controlGroup:not(:last-child) {
+  border-right-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Control buttons */
+.controlButton {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.controlButton:hover {
+  background-color: var(--color-primary-light);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.controlButton.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.previewActive .controlButton {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.previewActive .controlButton:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.previewActive .controlButton.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* Preview button */
+.previewButton {
+  font-weight: var(--font-weight-semibold);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+/* Dropdown Container */
+.dropdownContainer {
+  position: relative;
+}
+
+.modeDropdownButton {
+  padding: var(--spacing-sm);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.modeDropdown {
+  position: fixed;
+  z-index: 10000;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-lg);
+  min-width: 120px;
+  overflow: hidden;
+}
+
+/* Default: dropdown opens downward */
+.modeDropdown {
+  /* Position will be calculated dynamically */
+}
+
+/* In preview mode, ensure it's always visible */
+.previewActive .modeDropdown {
+  background-color: rgba(0, 0, 0, 0.9);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: white;
+  backdrop-filter: blur(8px);
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: none;
+  background: none;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.dropdownItem:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.dropdownItem.active {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+/* Quick action buttons */
+.quickActionButton {
+  padding: var(--spacing-sm);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  background-color: var(--color-background);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+/* Mode buttons */
+.modeButtons {
+  display: flex;
+  background-color: var(--color-surface);
+  border-radius: var(--border-radius-md);
+  padding: 2px;
+  gap: 2px;
+}
+
+.previewActive .modeButtons {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.modeButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: none;
+  border-radius: calc(var(--border-radius-md) - 2px);
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  min-width: 60px;
+}
+
+.modeButton:hover {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+.modeButton.active {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.previewActive .modeButton {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.previewActive .modeButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.previewActive .modeButton.active {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.modeLabel {
+  font-size: var(--font-size-xs);
+  line-height: 1;
+}
+
+/* Button labels */
+.buttonLabel {
+  font-size: var(--font-size-xs);
+  line-height: 1;
+}
+
+/* Shortcuts hint */
+.shortcutsHint {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.previewActive .shortcutsHint {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.shortcut {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.shortcut kbd {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-family: var(--font-family-mono);
+  color: var(--color-text-primary);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.previewActive .shortcut kbd {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+  .previewControls {
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+  
+  .controlGroup {
+    gap: var(--spacing-xs);
+  }
+  
+  .controlGroup:not(:last-child) {
+    padding-right: var(--spacing-sm);
+  }
+  
+  .shortcutsHint {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .previewControls {
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+  }
+  
+  .controlGroup:not(:last-child) {
+    border-right: none;
+    padding-right: 0;
+  }
+  
+  .buttonLabel {
+    display: none;
+  }
+  
+  .modeLabel {
+    display: none;
+  }
+  
+  .modeButton {
+    min-width: 40px;
+    padding: var(--spacing-xs);
+  }
+}
+
+@media (max-width: 600px) {
+  .previewControls {
+    position: fixed;
+    bottom: var(--spacing-md);
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: var(--border-radius-xl);
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(8px);
+  }
+  
+  .controlButton {
+    padding: var(--spacing-sm);
+  }
+  
+  .previewButton span {
+    display: none;
+  }
+}
+
+/* Focus states */
+.controlButton:focus-visible,
+.modeButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .previewControls {
+    border: 2px solid var(--color-text-primary);
+  }
+  
+  .controlButton,
+  .modeButton {
+    border: 2px solid var(--color-text-primary);
+  }
+  
+  .controlButton.active,
+  .modeButton.active {
+    background-color: var(--color-text-primary);
+    color: var(--color-background);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .controlButton,
+  .modeButton {
+    transition: none;
+  }
+}
+
+/* Animation for mode changes */
+@keyframes modeChange {
+  0% {
+    transform: scale(0.95);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.modeButton.active {
+  animation: modeChange 200ms ease-out;
+}
+
+/* Tooltips enhancement */
+.controlButton[title]:hover::after,
+.modeButton[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+  z-index: 1001;
+  pointer-events: none;
+}

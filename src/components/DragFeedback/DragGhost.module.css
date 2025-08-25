@@ -1,0 +1,241 @@
+.dragGhost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translateZ(0);
+  will-change: transform;
+  transition: opacity 0.2s ease;
+  border-radius: var(--border-radius-md);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  background: var(--color-background);
+  border: 2px solid var(--color-primary);
+  opacity: 0.8;
+  max-width: 200px;
+  min-width: 120px;
+}
+
+.dragGhost.dragging {
+  animation: ghostPulse 2s ease-in-out infinite;
+}
+
+.ghostContent {
+  padding: var(--spacing-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.ghostHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding-bottom: var(--spacing-xs);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ghostIcon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.ghostTitle {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.ghostPreview {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface);
+  padding: var(--spacing-xs);
+  border-radius: var(--border-radius-sm);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* Component-specific preview styles */
+.ghostPreview.textArea {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 32px;
+}
+
+.ghostPreview.image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: var(--spacing-xs);
+}
+
+.ghostImage {
+  max-width: 100%;
+  max-height: 40px;
+  object-fit: cover;
+  border-radius: var(--border-radius-sm);
+}
+
+.imagePlaceholder {
+  color: var(--color-text-muted);
+  text-align: center;
+  font-size: var(--font-size-xs);
+}
+
+.ghostPreview.button {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  text-align: center;
+  font-weight: var(--font-weight-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xxs);
+  min-height: 32px;
+}
+
+.urlIndicator {
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+/* Animation for ghost pulse effect */
+@keyframes ghostPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Hover states and transitions */
+.dragGhost:hover {
+  transform: scale(1.01);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .dragGhost {
+    border-width: 3px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  }
+  
+  .ghostPreview {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .dragGhost {
+    transition: none;
+    animation: none;
+  }
+  
+  .dragGhost.dragging {
+    animation: none;
+  }
+  
+  .dragGhost:hover {
+    transform: none;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .dragGhost {
+    max-width: 150px;
+    min-width: 100px;
+  }
+  
+  .ghostContent {
+    padding: var(--spacing-xs);
+  }
+  
+  .ghostTitle {
+    font-size: var(--font-size-xs);
+  }
+  
+  .ghostPreview {
+    font-size: 10px;
+    min-height: 24px;
+  }
+  
+  .ghostPreview.textArea {
+    min-height: 28px;
+  }
+  
+  .ghostPreview.image {
+    min-height: 32px;
+  }
+  
+  .ghostPreview.button {
+    min-height: 28px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .dragGhost {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* Loading state for dynamic content */
+.ghostPreview.loading {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface) 0%,
+    var(--color-surface-secondary) 50%,
+    var(--color-surface) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Accessibility improvements */
+.dragGhost[aria-hidden="false"] {
+  /* Ensure ghost is announced to screen readers when appropriate */
+  position: absolute;
+  clip: rect(1px, 1px, 1px, 1px);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Component type indicators */
+.dragGhost[data-component-type="Text"] {
+  border-color: #059669; /* Text components get green border */
+}
+
+.dragGhost[data-component-type="TextArea"] {
+  border-color: #0d9488; /* TextArea components get teal border */
+}
+
+.dragGhost[data-component-type="Image"] {
+  border-color: #7c3aed; /* Image components get purple border */
+}
+
+.dragGhost[data-component-type="Button"] {
+  border-color: #dc2626; /* Button components get red border */
+}

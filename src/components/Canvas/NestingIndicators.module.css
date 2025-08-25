@@ -1,0 +1,234 @@
+/* Nesting Indicators Container */
+.nestingIndicators {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.nestingIndicators.selected,
+.nestingIndicators.hasChildren,
+.nestingIndicators.dragging,
+.nestingIndicators.nested {
+  opacity: 1;
+}
+
+/* Container Border */
+.containerBorder {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 4px;
+  transition: all 200ms ease-out;
+}
+
+.nestingIndicators.selected .containerBorder {
+  border-color: #3b82f6;
+  border-style: solid;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.nestingIndicators.hasChildren .containerBorder {
+  border-color: #64748b;
+  background-color: rgba(100, 116, 139, 0.02);
+}
+
+/* Nesting Level Indicators */
+.nestingLevel {
+  position: absolute;
+  top: 4px;
+  left: -20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nestingLine {
+  width: 12px;
+  height: 2px;
+  background-color: #94a3b8;
+  border-radius: 1px;
+}
+
+.levelBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background-color: #3b82f6;
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Level-specific styling */
+.nestingIndicators.level1 .levelBadge {
+  background-color: #3b82f6; /* Blue for level 1 */
+}
+
+.nestingIndicators.level2 .levelBadge {
+  background-color: #a855f7; /* Purple for level 2 */
+}
+
+.nestingIndicators.level1 .nestingLine {
+  background-color: rgba(59, 130, 246, 0.5);
+}
+
+.nestingIndicators.level2 .nestingLine {
+  background-color: rgba(168, 85, 247, 0.5);
+}
+
+/* Parent Connection */
+.parentConnection {
+  position: absolute;
+  top: -8px;
+  left: 8px;
+  width: 2px;
+  height: 8px;
+}
+
+.connectionLine {
+  width: 100%;
+  height: 100%;
+  background-color: #94a3b8;
+  border-radius: 1px;
+}
+
+.nestingIndicators.level1 .connectionLine {
+  background-color: rgba(59, 130, 246, 0.6);
+}
+
+.nestingIndicators.level2 .connectionLine {
+  background-color: rgba(168, 85, 247, 0.6);
+}
+
+/* Children Indicator */
+.childrenIndicator {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background-color: rgba(34, 197, 94, 0.1);
+  border: 1px solid #22c55e;
+  border-radius: 50%;
+  color: #15803d;
+}
+
+.childrenIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Depth Warning */
+.depthWarning {
+  position: absolute;
+  top: 4px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid #ef4444;
+  border-radius: 50%;
+  color: #dc2626;
+}
+
+/* Drop Zone Highlight */
+.dropZoneHighlight {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.nestingIndicators.dragging .dropZoneHighlight {
+  opacity: 1;
+}
+
+.dropZoneIndicator {
+  width: 100%;
+  height: 100%;
+  border: 2px dashed #3b82f6;
+  border-radius: 6px;
+  background-color: rgba(59, 130, 246, 0.05);
+  animation: dropZonePulse 1.5s infinite;
+}
+
+/* Animations */
+@keyframes dropZonePulse {
+  0%, 100% {
+    border-color: #3b82f6;
+    background-color: rgba(59, 130, 246, 0.05);
+  }
+  50% {
+    border-color: #1d4ed8;
+    background-color: rgba(59, 130, 246, 0.1);
+  }
+}
+
+@keyframes levelBadgePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.nestingIndicators.selected .levelBadge {
+  animation: levelBadgePulse 2s infinite;
+}
+
+/* Hover effects */
+.nestingIndicators:hover .containerBorder {
+  border-color: #64748b;
+}
+
+.nestingIndicators.hasChildren:hover .containerBorder {
+  border-color: #475569;
+  background-color: rgba(100, 116, 139, 0.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .nestingLevel {
+    left: -16px;
+  }
+  
+  .nestingLine {
+    width: 8px;
+  }
+  
+  .levelBadge {
+    width: 14px;
+    height: 14px;
+    font-size: 9px;
+  }
+  
+  .childrenIndicator,
+  .depthWarning {
+    width: 18px;
+    height: 18px;
+  }
+}

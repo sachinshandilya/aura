@@ -1,0 +1,135 @@
+.canvasTextArea {
+  display: block;
+  resize: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  background-color: var(--color-background);
+  font-family: inherit;
+  line-height: 1.5;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  outline: none;
+  min-height: 100px;
+  position: relative;
+}
+
+.canvasTextArea:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.canvasTextArea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.canvasTextArea.selected {
+  border-color: var(--color-primary);
+  background-color: rgba(59, 130, 246, 0.05);
+  cursor: text;
+  position: relative;
+}
+
+.canvasTextArea.selected::after {
+  content: 'Click to edit';
+  position: absolute;
+  top: -20px;
+  left: 0;
+  font-size: 11px;
+  color: var(--color-primary);
+  background: white;
+  padding: 2px 6px;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Placeholder styling */
+.canvasTextArea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+/* Read-only state */
+.canvasTextArea[readonly] {
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
+
+.canvasTextArea[readonly]:hover {
+  background-color: rgba(59, 130, 246, 0.05);
+}
+
+/* Editing state */
+.canvasTextArea.editing {
+  background-color: rgba(59, 130, 246, 0.05);
+  cursor: text;
+}
+
+.canvasTextArea.editing:hover {
+  background-color: rgba(59, 130, 246, 0.08);
+}
+
+/* Hide edit hint when editing */
+.canvasTextArea.editing::after {
+  display: none;
+}
+
+/* Text area content wrapper */
+.textAreaContent {
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  word-wrap: break-word;
+  word-break: break-word;
+  white-space: pre-wrap;
+  overflow-y: auto;
+  padding: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+/* Inline editor styling */
+.inlineEditor {
+  width: 100%;
+  min-height: inherit;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .canvasTextArea {
+    width: 100% !important;
+    max-width: calc(100vw - 32px);
+    font-size: 14px !important;
+    min-height: 80px;
+    box-sizing: border-box;
+  }
+  
+  .editableTextArea {
+    width: 100% !important;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .canvasTextArea:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+    border-color: #000;
+  }
+  
+  .canvasTextArea.selected {
+    background-color: rgba(0, 0, 0, 0.15);
+    border-color: #000;
+    border-width: 2px;
+  }
+  
+  .canvasTextArea.editing {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+}
